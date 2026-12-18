@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Apache Config Security Auditor</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<h1>Apache Config Security Auditor</h1>
+<p>Audit Apache httpd config <strong>you own</strong> by pasting or uploading a <code>.conf</code> file. Offline analysis only — this tool never contacts a server and never runs <code>httpd</code>, and your raw config is not stored (only the summary and findings, with secret values redacted).</p>
+<p class="legal">⚠️ Only audit Apache config you own or have written permission to test.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<h2>Try a demo</h2>
+{% for key in demos %}<form class="inline" method="post" action="{{ url_for('audit') }}">
+<input type="hidden" name="demo" value="{{ key }}"><button type="submit">{{ key }}</button></form> {% endfor %}
+<h2>Audit your Apache config</h2>
+<form method="post" action="{{ url_for('audit') }}" enctype="multipart/form-data">
+<label>Name <input type="text" name="name" value="My Apache config"></label>
+<label>Apache config text<textarea name="input" rows="16">{{ example }}</textarea></label>
+<label>…or upload a .conf file <input type="file" name="file" accept=".conf,.txt"></label>
+<button type="submit">Audit</button></form>
+<h2>History</h2>
+{% if history %}<table><tr><th>#</th><th>Name</th><th>Score</th><th>Grade</th><th>When</th></tr>
+{% for h in history %}<tr><td><a href="{{ url_for('show_audit', audit_id=h.id) }}">{{ h.id }}</a></td>
+<td>{{ h.name }}</td><td>{{ h.score }}/100</td><td>{{ h.grade }}</td><td>{{ h.created_at }}</td></tr>{% endfor %}</table>
+{% else %}<p>No audits yet.</p>{% endif %}
+<footer><img class="signature" src="{{ url_for('static', filename='signature.svg') }}" alt="KADIM Mohamed signature"><div>BY: KADIM Mohamed</div></footer>
+</body></html>

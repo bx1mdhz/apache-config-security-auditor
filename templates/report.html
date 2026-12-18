@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Audit #{{ audit.id }} — Apache Config Security Auditor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<p><a href="{{ url_for('index') }}">← Back</a></p>
+<h1>{{ audit.name }}</h1>
+<p class="score">Score: {{ audit.score }}/100 — Grade {{ audit.grade }}</p>
+<p><a href="{{ url_for('show_markdown', audit_id=audit.id) }}">Download Markdown report</a></p>
+<h2>Config summary</h2><pre>{{ audit.config }}</pre>
+<h2>Findings ({{ audit.findings|length }})</h2>
+{% if audit.findings %}<table><tr><th>Severity</th><th>Finding</th><th>Why it matters</th><th>Evidence</th><th>Fix</th></tr>
+{% for f in audit.findings %}<tr><td class="sev-{{ f.severity }}">{{ f.severity }}</td><td>{{ f.title }}</td><td>{{ f.detail }}</td><td><code>{{ f.evidence }}</code></td><td>{{ f.fix }}</td></tr>{% endfor %}</table>
+{% else %}<p class="ok">No findings. This Apache config looks good.</p>{% endif %}
+<footer><img class="signature" src="{{ url_for('static', filename='signature.svg') }}" alt="KADIM Mohamed signature"><div>BY: KADIM Mohamed</div></footer>
+</body></html>
